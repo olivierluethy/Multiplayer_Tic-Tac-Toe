@@ -69,7 +69,9 @@ function minimax(
     if (b <= a) break; // prune
   }
 
-  memo.set(key, best);
+  // A score outside the original search window can be just a bound. Only
+  // reuse exact scores when another move reaches this board with a wider window.
+  if (best > alpha && best < beta) memo.set(key, best);
   return best;
 }
 
